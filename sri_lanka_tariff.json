@@ -1,0 +1,56 @@
+{
+    "country": "Sri Lanka",
+    "currency": "LKR",
+    "effective_date": "2026-05-11",
+    "billing_days": 30,
+    "tariff_type": "Domestic Block Tariff",
+    "source": "PUCSL",
+    "low_consumption": {
+        "limits": [
+            30,
+            60
+        ],
+        "rates": [
+            5,
+            9
+        ],
+        "fixed_charges": [
+            80,
+            210
+        ]
+    },
+    "medium_consumption": {
+        "limits": [
+            60,
+            90,
+            120,
+            180
+        ],
+        "rates": [
+            14,
+            20,
+            28,
+            44
+        ],
+        "fixed_charges": [
+            0,
+            400,
+            1000,
+            1500
+        ]
+    },
+    "high_consumption": {
+        "limits": [
+            180,
+            null
+        ],
+        "rates": [
+            32.5,
+            100
+        ],
+        "fixed_charges": [
+            0,
+            2500
+        ]
+    }
+}
