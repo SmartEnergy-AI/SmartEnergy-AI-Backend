@@ -2,58 +2,60 @@
 
 ## Project Overview
 
-SmartEnergy AI is a machine learning-based electricity consumption forecasting and energy management system designed for households.
+SmartEnergy AI is a household electricity consumption
+forecasting and energy management system.
 
-This repository contains the machine learning model, data preprocessing, model evaluation, electricity tariff calculations and Flask REST API implementation.
+The backend uses a household-relative CatBoost model
+trained using Sri Lankan residential electricity
+consumption data.
 
 ## Machine Learning Model
 
-The final system uses a custom Hybrid Forecasting Model that combines:
+- Algorithm: CatBoostRegressor
+- Input: Previous 7 days of electricity consumption
+- Forecast periods: 1, 7 and 30 days
+- Forecasting: Recursive forecasting
+- Optimization: Historical average blending
 
-- 50% Linear Regression
-- 50% Average-based Forecasting
+### Model Hyperparameters
 
-The system uses the previous seven days of electricity consumption to generate future predictions.
+- Depth: 8
+- Learning rate: 0.05
+- Iterations: 375
 
-### Supported Forecasting Periods
+### Independent One-Step Test Performance
 
-- Next 1 day
-- Next 7 days
-- Next 30 days
-
-## Model Performance
-
-| Forecasting Method | Overall Mean RMSE |
+| Metric | Value |
 |---|---:|
-| Hybrid Forecasting | 5.0299 |
-| Linear Regression | 5.1981 |
-| Average Forecasting | 5.2417 |
-| Seasonal Naive | 6.2700 |
+| MAE | 1.0096 |
+| RMSE | 3.7418 |
+| R² | 0.9612 |
 
-The Hybrid forecasting method achieved the lowest overall mean RMSE in the final evaluation.
+## Dataset
+
+Sri Lankan Residential Electricity Consumption Dataset
+provided by LIRNEasia through Kaggle.
 
 ## Backend Features
 
-- Data preprocessing and feature engineering
-- Machine learning model training
-- Time-series cross-validation
-- Hybrid electricity consumption forecasting
-- Prediction reliability analysis
-- Sri Lankan electricity bill calculation
-- Energy budget analysis
-- REST API integration
+- Household electricity consumption forecasting
+- Sri Lankan electricity bill estimation
+- Monthly energy budget analysis
+- Prediction reliability assessment
+- Model performance information
+- Electricity tariff configuration
 
-## Technologies Used
+## Technologies
 
 - Python
-- Google Colab
+- CatBoost
 - Pandas
 - NumPy
 - Scikit-learn
-- XGBoost
-- Matplotlib
 - Flask
 - Flask-CORS
+- Google Colab
+- Google Drive
 - Ngrok
 
 ## API Endpoints
@@ -61,50 +63,50 @@ The Hybrid forecasting method achieved the lowest overall mean RMSE in the final
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | /api/health | Backend health check |
-| POST | /api/predict | Generate consumption forecasts |
+| POST | /api/predict | Generate electricity forecasts |
 | POST | /api/bill | Calculate electricity bills |
-| POST | /api/budget | Analyse energy budgets |
+| POST | /api/budget | Analyze electricity budgets |
 | GET | /api/tariff | Retrieve tariff information |
-| GET | /api/model-performance | Retrieve model evaluation information |
+| GET | /api/model-performance | Retrieve model metrics |
 
 ## Getting Started
 
-1. Clone or download this repository.
-2. Open the notebook in Google Colab.
-3. Obtain the required household electricity consumption dataset.
-4. Configure the required Google Drive paths.
-5. Run the data preparation and model training sections or load the required saved model files.
-6. Configure the Ngrok authentication token securely.
-7. Run the Flask backend startup cells.
-8. Copy the generated Ngrok URL and configure the frontend.
+1. Open SmartEnergy_AI_CatBoost.ipynb in Google Colab.
+2. Connect the Google Drive account.
+3. Create the SmartEnergy_AI folder in MyDrive.
+4. Create a tariff folder inside SmartEnergy_AI.
+5. Upload sri_lanka_tariff.json to the tariff folder.
+6. Run the dataset preparation and model training cells.
+7. Save the trained model and configuration files.
+8. Add NGROK_AUTHTOKEN to Google Colab Secrets.
+9. Run the Flask backend and ngrok integration cells.
+10. Configure VITE_API_URL in the frontend .env file.
 
-## Frontend Repository
+## Electricity Tariff
 
-[SmartEnergy AI Frontend](https://github.com/SmartEnergy-AI/SmartEnergy-AI-Frontend)
+The system uses a configurable Sri Lankan domestic
+electricity tariff with a 30-day billing period.
+
+Configured tariff effective date: 2026-05-11.
+
+## Testing
+
+All six backend API endpoints returned HTTP 200
+in the saved notebook test results.
 
 ## Limitations
 
-- Predictions depend on historical electricity consumption data.
-- Long-term forecasts may have higher prediction errors.
-- Electricity bill estimates depend on the configured tariff.
-- The backend requires an active runtime and API connection.
+- Predictions are estimates, not guaranteed future values.
+- Longer forecasts may accumulate prediction errors.
+- Actual electricity bills may differ from estimates.
+- Tariff configurations may require future updates.
+- The backend requires an active Colab runtime.
+- This system is an academic prototype.
 
-## Future Improvements
+## Frontend Repository
 
-- Integration with smart meters
-- Training with Sri Lankan household datasets
-- Cloud-based backend deployment
-- Improved forecasting accuracy
-- Secure authentication and database integration
+https://github.com/SmartEnergy-AI/SmartEnergy-AI-Frontend
 
-## Academic Project
+## Project Organization
 
-**Module:** Applied Machine Learning
-
-**Degree:** BSc (Hons) Software Engineering
-
-**Year:** 2026
-
----
-
-Developed as an academic machine learning project to support household electricity consumption forecasting and energy management.
+https://github.com/SmartEnergy-AI
