@@ -1,27 +1,33 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
 .venv/
 venv/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
-# Environment variables
+# Environment and credentials
 .env
 .env.*
 !.env.example
+secrets.json
+kaggle.json
 
 # Datasets
 *.csv
 *.zip
-household_power_consumption.txt
+datasets/
 
-# Trained model files
+# Generated model artifacts
 *.pkl
 *.joblib
+*.cbm
+catboost_info/
 
 # Editor and system files
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
